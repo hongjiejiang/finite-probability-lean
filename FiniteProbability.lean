@@ -1,0 +1,10 @@
+module
+
+public import FiniteProbability.Basic
+public import FiniteProbability.Expectation
+public import FiniteProbability.Variance
+public import FiniteProbability.Inequalities
+public import FiniteProbability.Examples
+public import FiniteProbability.Independence
+public import FiniteProbability.Product
+public import FiniteProbability.WeakLaw
