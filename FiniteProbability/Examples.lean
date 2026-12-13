@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 FiniteProbability project contributors and maintainers. All rights reserved.
-This file is part of the CSCI 1715 finite probability project.
--/
 module
 
 public import FiniteProbability.Expectation
