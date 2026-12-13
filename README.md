@@ -1,5 +1,7 @@
 # Finite Probability in Lean 4
 
+GitHub repository: [hongjiejiang/finite-probability-lean](https://github.com/hongjiejiang/finite-probability-lean)
+
 This project develops elementary finite probability theory directly from
 finite sums and real arithmetic. It uses Mathlib for Lean's real numbers,
 finite types, sets, and algebra. The core development does not use Mathlib's 
