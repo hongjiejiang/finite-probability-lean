@@ -27,7 +27,7 @@ Starting from these definitions:
 
 ## Independence
 
-Two random variables $X$ and $Y$ are independent if their joint probabilities factor:
+In Lean, independence means that the joint event probability factors for every pair of preimage events. Taking singleton events gives:
 
 $$P(X=x,Y=y)=P(X=x)P(Y=y),\qquad \forall x,y.$$
 
@@ -68,7 +68,21 @@ $$P_n(|\overline X_n-\mu|\geq\varepsilon)
 
 Final Lean theorem: `weak_law_tendsto`.
 
-## Next steps
+## Connection to Mathlib
 
-- Compare our definitions with Mathlib's `PMF` and measure-theoretic probability API, particularly expectation and independence.
-- Construct a Mathlib probability measure from our finite probability space and prove that the two definitions of event probability and expectation agree.
+| | Our finite model | Mathlib |
+| --- | --- | --- |
+| Masses | Nonnegative real numbers | Extended nonnegative reals |
+| Normalization | Finite sum equals 1 | `HasSum` of the masses to 1 |
+| Event probability | Sum of the masses in the event | `PMF.toMeasure` evaluated on a measurable set |
+
+The optional module `FiniteProbability.MathlibBridge` converts each mass with
+`ENNReal.ofReal` and constructs a Mathlib `PMF` using `PMF.ofFintype`.
+It proves that the induced measure agrees with our probability on measurable
+events. With the discrete measurable structure, this applies to every event.
+The project computes expectation directly as a finite weighted sum.
+
+Mathlib's `IndepFun` also has a characterization by factorization of
+probabilities of intersections of preimages. Its characterization quantifies
+over measurable target sets, while our finite definition quantifies over
+all target sets.
